@@ -18,29 +18,44 @@ public class day1 {
                 String line = scanner.nextLine();
                 int id = Integer.parseInt(line);
                 if (map.containsKey(id)){
-                    int rep = map.get(id) + 1;
-                    map.replace(id, rep);
-                    if (rep > max1_rep){
-                        max1_rep = rep;
-                        max1 = id;
-                    } else if (rep > max2_rep){
-                        max2_rep = rep;
-                        max2 = id;
-                    } else if (rep > max3_rep){
-                        max3_rep = rep;
-                        max3 = id;
-                    }
+                    map.replace(id, map.get(id)+1);
                 } else {
                     map.put(id, 1);
                 }
-
-
             }
-            System.out.println(max1*max2*max3);
-
-
         } catch (FileNotFoundException e) {
             System.out.println("File not found: " + e.getMessage());
         }
+        
+        int max1 = 0;
+        int max1_count = 0;
+        int max2 = 0;
+        int max2_count = 0;
+        int max3 = 0;
+        int max3_count = 0;
+
+
+        for (int id : map.keySet()){
+            int count = map.get(id);
+            if (count > max1_count){
+                max3 = max2;
+                max3_count = max2_count;
+                max2 = max1;
+                max2_count = max1_count;
+                max1 = id;
+                max1_count = count;
+            }else if (count > max2_count){
+                max3 = max2;
+                max3_count = max2_count;
+                max2 = id;
+                max2_count = count;
+            } else if (count > max3_count){
+                max3 = count;
+                max3 = id;
+            }
+
+        }
+        
+        System.out.println(max1*max2*max3);
     }
 }
