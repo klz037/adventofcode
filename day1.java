@@ -3,17 +3,11 @@ import java.io.*;
 import java.util.HashMap;
 
 public class day1 {
-    public static void main(String[] args) {
+    public static void main(String[] args){
         HashMap<Integer, Integer> map = new HashMap<>();
         
         File file = new File("day1-input.txt");
         try (Scanner scanner = new Scanner(file)) {
-            int max1_rep = 0;
-            int max1 = 0;
-            int max2_rep = 0;
-            int max2 = max1;
-            int max3_rep = 0;
-            int max3 = max1;
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
                 int id = Integer.parseInt(line);
@@ -27,6 +21,10 @@ public class day1 {
             System.out.println("File not found: " + e.getMessage());
         }
         
+        System.out.println(mostCommon(map));  
+        System.out.println(leastCommon(map)); 
+    }
+    private static int mostCommon(HashMap<Integer, Integer> map) {
         int max1 = 0;
         int max1_count = 0;
         int max2 = 0;
@@ -50,12 +48,46 @@ public class day1 {
                 max2 = id;
                 max2_count = count;
             } else if (count > max3_count){
-                max3 = count;
+                max3_count = count;
                 max3 = id;
             }
 
         }
         
-        System.out.println(max1*max2*max3);
+        return max1*max2*max3;
+    }
+
+    private static long leastCommon(HashMap<Integer, Integer> map){
+        int min1 = Integer.MAX_VALUE;
+        int min1_count = Integer.MAX_VALUE;
+        int min2 = Integer.MAX_VALUE;
+        int min2_count = Integer.MAX_VALUE;
+        int min3 = Integer.MAX_VALUE;
+        int min3_count = Integer.MAX_VALUE;
+
+
+        for (int id : map.keySet()){
+            int count = map.get(id);
+            if (count < min1_count){
+                min3 = min2;
+                min3_count = min2_count;
+                min2 = min1;
+                min2_count = min1_count;
+                min1 = id;
+                min1_count = count;
+            }else if (count < min2_count){
+                min3 = min2;
+                min3_count = min2_count;
+                min2 = id;
+                min2_count = count;
+            } else if (count < min3_count){
+                min3_count = count;
+                min3 = id;
+            }
+
+        }
+        
+        long res = (long)min1*min2*min3; 
+        return res;
     }
 }
